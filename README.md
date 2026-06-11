@@ -55,10 +55,13 @@ tvarus/
 │   ├── app/            # App Router pages and layouts
 │   ├── components/     # UI, layout, and shared React components
 │   ├── config/         # Site and navigation configurations
+│   ├── constants/      # App-wide constants
+│   ├── data/           # Static or mock data files
+│   ├── features/       # Feature-based modular logic (admin, auth, hospitals, etc.)
 │   ├── hooks/          # Custom utility React hooks
 │   ├── lib/            # Third-party client setups (Axios, etc.)
 │   ├── providers/      # Global React providers (QueryClient, HeroUI)
-│   ├── services/       # Service layer/API modules
+│   ├── services/       # Global service layer/API modules
 │   ├── stores/         # Zustand global stores (Auth, Currency)
 │   ├── types/          # Global TypeScript interfaces
 │   └── utils/          # Helper and utility functions
