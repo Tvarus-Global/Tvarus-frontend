@@ -43,7 +43,7 @@ export default function TvarusDashboardLayout({
   }
 
   return (
-    <div className="min-h-[calc(100vh-80px)] bg-gray-50 flex flex-col md:flex-row">
+    <div id="dashboard-layout-container" className="min-h-[calc(100vh-80px)] bg-gray-50 flex flex-col md:flex-row bg-white">
       {/* Sidebar */}
       <TvarusAdminSidebar />
 

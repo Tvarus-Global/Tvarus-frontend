@@ -45,6 +45,14 @@ export default function Header() {
     }
   };
 
+  const isDashboardRoute = pathname.startsWith('/tvarus/') || pathname.startsWith('/hospital/');
+
+  const getDashboardTitle = () => {
+    if (pathname.startsWith('/tvarus/')) return 'Admin Dashboard';
+    if (pathname.startsWith('/hospital/')) return 'Hospital Dashboard';
+    return null;
+  };
+
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'About Us', path: '/about' },
@@ -64,7 +72,7 @@ export default function Header() {
         
         {/* Desktop Layout */}
         <div className="hidden md:block py-4">
-          <div className="flex justify-between items-center mb-4">
+          <div className={`flex justify-between items-center relative ${!isDashboardRoute ? 'mb-4' : ''}`}>
             <Link href="/" className="flex-shrink-0 flex items-center gap-2">
               <div className="bg-sky-600 p-2 rounded-lg">
                 <HeartPulse className="h-6 w-6 text-white" />
@@ -74,6 +82,12 @@ export default function Header() {
                 <span className="block text-[10px] text-slate-500 uppercase tracking-widest -mt-1">India</span>
               </div>
             </Link>
+
+            {isDashboardRoute && (
+              <div className="absolute left-1/2 -translate-x-1/2 font-bold text-xl text-slate-800">
+                {getDashboardTitle()}
+              </div>
+            )}
 
             <div className="flex items-center gap-4">
               <a
@@ -132,28 +146,30 @@ export default function Header() {
             </div>
           </div>
 
-          <div className="border-t border-slate-100 pt-2">
-            <div className="flex justify-start items-center space-x-1 lg:space-x-6">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.path}
-                  className={`px-3 py-2 rounded-md text-sm font-medium transition-colors text-center whitespace-nowrap ${
-                    isActive(link.path)
-                      ? 'text-sky-700 bg-sky-50'
-                      : 'text-slate-600 hover:text-sky-600 hover:bg-sky-50'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              ))}
+          {!isDashboardRoute && (
+            <div className="border-t border-slate-100 pt-2">
+              <div className="flex justify-start items-center space-x-1 lg:space-x-6">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.name}
+                    href={link.path}
+                    className={`px-3 py-2 rounded-md text-sm font-medium transition-colors text-center whitespace-nowrap ${
+                      isActive(link.path)
+                        ? 'text-sky-700 bg-sky-50'
+                        : 'text-slate-600 hover:text-sky-600 hover:bg-sky-50'
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Mobile Layout */}
-        <div className="flex md:hidden justify-between items-center h-20">
-          <div className="flex items-center">
+        <div className="flex md:hidden justify-between items-center h-20 relative">
+          <div className="flex items-center z-10">
             <Link href="/" className="flex-shrink-0 flex items-center gap-2">
               <div className="bg-sky-600 p-2 rounded-lg">
                 <HeartPulse className="h-6 w-6 text-white" />
@@ -161,7 +177,13 @@ export default function Header() {
             </Link>
           </div>
 
-          <div className="flex items-center gap-3">
+          {isDashboardRoute && (
+            <div className="absolute left-1/2 -translate-x-1/2 font-bold text-sm sm:text-base text-slate-800 whitespace-nowrap text-center">
+              {getDashboardTitle()}
+            </div>
+          )}
+
+          <div className="flex items-center gap-3 z-10">
             {isAuthenticated && (
               <Link
                 href={getDashboardPath()}
@@ -184,7 +206,7 @@ export default function Header() {
       {isOpen && (
         <div className="md:hidden bg-white border-t border-slate-100">
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            {navLinks.map((link) => (
+            {!isDashboardRoute && navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.path}
