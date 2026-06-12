@@ -91,6 +91,43 @@ export interface MedicalPackage {
   addOns?: string[];
 }
 
+export interface TreatmentCategory {
+  id: string;
+  name: string;
+  description: string;
+  status: "ACTIVE" | "INACTIVE";
+  createdBy: string;
+  createdAt: string;
+}
+
+export interface TreatmentSubCategory {
+  id: string;
+  categoryId: string;
+  name: string;
+  description: string;
+  recoveryTime: string;
+  status: "ACTIVE" | "INACTIVE";
+  createdBy: string;
+  createdAt: string;
+}
+
+export interface TreatmentPackage {
+  id: string;
+  subCategoryId: string;
+  hospitalId: string;
+  name: string;
+  stayDuration: string;
+  inclusions: string[];
+  leadSurgeonName: string;
+  leadSurgeonSpecialty: string;
+  leadSurgeonExperience: string;
+  leadSurgeonPhoto: string;
+  price: number;
+  status: "ACTIVE" | "INACTIVE";
+  createdBy: string;
+  createdAt: string;
+}
+
 export interface Treatment {
   id: string;
   name: string;
